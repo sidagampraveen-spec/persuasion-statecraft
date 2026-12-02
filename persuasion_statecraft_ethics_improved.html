@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="An interactive, evidence-aware explorer of self-mastery, statecraft, persuasion, and the ethics of influence.">
+<title>Persuasion, Statecraft &amp; the Ethics of Conquest — Interactive Explorer</title>
+<style>
+:root{--bg:#0b1020;--surface:#121a2d;--surface2:#18233a;--text:#eef3ff;--muted:#a7b4cc;--line:#2b3854;--accent:#85e0c0;--accent2:#e9bd76;--danger:#ff9b9b;--shadow:0 18px 55px #0003;--max:1200px}
+:root[data-theme="light"]{--bg:#f3f6fb;--surface:#fff;--surface2:#edf2fa;--text:#15213a;--muted:#53627b;--line:#d8e0ed;--accent:#087e68;--accent2:#925a12;--danger:#b32636;--shadow:0 14px 40px #15213a12}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:radial-gradient(ellipse at 15% -15%,#264a5a55,transparent 45%),var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}a{color:var(--accent)}:focus-visible{outline:3px solid var(--accent2);outline-offset:3px}.skip{position:absolute;left:-9999px;top:8px;background:var(--surface);padding:10px}.skip:focus{left:8px;z-index:100}
+header{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px)}.nav{max-width:var(--max);margin:auto;padding:12px 22px;display:flex;align-items:center;gap:14px;justify-content:space-between}.brand{font-weight:800;letter-spacing:-.03em;line-height:1.2}.brand small{display:block;color:var(--muted);font-weight:500;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;margin-top:4px}.nav-actions{display:flex;gap:8px;align-items:center}.icon-btn,.btn,.tab,.chip{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:12px;padding:9px 13px}.btn.primary{background:var(--accent);color:#08251f;border-color:transparent;font-weight:750}.btn.subtle{background:transparent}.btn:hover,.icon-btn:hover,.tab:hover{border-color:var(--accent)}.searchbox{display:flex;gap:8px;align-items:center;max-width:var(--max);padding:0 22px 12px;margin:auto}.searchbox input{width:100%;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);padding:10px 13px}.search-hint{color:var(--muted);font-size:.8rem;white-space:nowrap}
+main{max-width:var(--max);margin:0 auto;padding:30px 22px 70px}.hero{padding:clamp(24px,5vw,62px);border:1px solid var(--line);border-radius:28px;background:linear-gradient(125deg,#203e4c99,#17233caa 65%),var(--surface);box-shadow:var(--shadow);position:relative;overflow:hidden}.eyebrow{font-size:.78rem;text-transform:uppercase;letter-spacing:.16em;font-weight:800;color:var(--accent)}h1{font-size:clamp(2.3rem,6vw,5rem);line-height:1.02;letter-spacing:-.055em;max-width:900px;margin:14px 0 22px}.hero p{max-width:780px;color:var(--muted);font-size:1.12rem}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}.principle{border-top:1px solid #ffffff30;padding-top:13px}.principle b{display:block}.principle span{font-size:.9rem;color:var(--muted)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:42px 0 18px}.section-head h2{font-size:clamp(1.5rem,3vw,2.2rem);letter-spacing:-.035em;margin:0}.section-head p{margin:4px 0 0;color:var(--muted);max-width:640px}.tabs{display:flex;gap:8px;overflow:auto;padding:3px 0 12px;scrollbar-width:thin}.tab{white-space:nowrap;font-weight:700}.tab[aria-selected="true"]{background:var(--accent);color:#08251f;border-color:var(--accent)}.tier-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.tier-card,.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}.tier-card{display:flex;flex-direction:column;min-height:250px}.tier-card .number{font-size:.75rem;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:800}.tier-card h3{font-size:1.35rem;margin:8px 0}.tier-card p{color:var(--muted);margin:0 0 18px}.tier-card .card-bottom{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.tag{font-size:.76rem;border:1px solid var(--line);border-radius:999px;padding:4px 9px;color:var(--muted)}.tier-detail{margin-top:16px}.detail-top{display:flex;align-items:start;justify-content:space-between;gap:18px}.detail-top h2{margin:0;font-size:1.8rem;letter-spacing:-.04em}.detail-top p{color:var(--muted);max-width:740px}.detail-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.8fr);gap:16px;margin-top:18px}.subhead{font-size:1rem;margin:0 0 8px}.content-list{padding-left:20px;margin:0}.content-list li{margin:8px 0}.callout{padding:14px 16px;border-left:3px solid var(--accent2);background:var(--surface2);border-radius:0 12px 12px 0;margin:14px 0}.muted{color:var(--muted)}.small{font-size:.88rem}.pill-row{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.chip{padding:6px 10px;font-size:.85rem}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}.practice{display:flex;flex-direction:column;gap:12px}.practice label{font-weight:700}.practice textarea{width:100%;min-height:112px;resize:vertical;border:1px solid var(--line);background:var(--surface2);color:var(--text);padding:12px;border-radius:12px}.practice input[type=range]{width:100%;accent-color:var(--accent)}.range-row{display:flex;justify-content:space-between;color:var(--muted);font-size:.85rem}.result{border:1px solid var(--line);border-radius:14px;padding:15px;background:var(--surface2)}.result strong{display:block;margin-bottom:4px}.score{font-size:1.8rem;font-weight:850;letter-spacing:-.04em}.bar{height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin:10px 0}.bar span{height:100%;display:block;background:var(--accent);width:50%;transition:width .2s}
+.chart-wrap{height:250px;position:relative;margin-top:12px}.chart-wrap canvas{width:100%;height:100%;display:block}.legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.82rem}.legend span{display:inline-flex;align-items:center;gap:6px}.dot{width:9px;height:9px;border-radius:50%;display:inline-block;background:var(--accent)}.dot.gold{background:var(--accent2)}.dot.red{background:var(--danger)}
+.search-results{display:grid;gap:10px;margin-top:14px}.search-result{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:14px}.search-result h3{margin:0 0 4px;font-size:1rem}.search-result p{margin:0;color:var(--muted);font-size:.92rem}.search-result button{margin-top:8px}.empty{color:var(--muted);padding:18px;text-align:center;border:1px dashed var(--line);border-radius:14px}
+.ethics-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.ethics-card{padding:19px;border:1px solid var(--line);border-radius:17px;background:var(--surface)}.ethics-card h3{margin:6px 0}.ethics-card p{color:var(--muted);margin:0}.icon{font-size:1.3rem}.sources{padding-left:20px}.sources li{margin:10px 0;color:var(--muted)}.sources cite{color:var(--text);font-style:normal;font-weight:700}.source-url{overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding:22px;color:var(--muted);font-size:.86rem;text-align:center}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:12px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.2s;z-index:50}.toast.show{opacity:1;transform:translate(-50%,0)}.hidden{display:none!important}
+@media(max-width:760px){.nav{padding:10px 14px}.searchbox{padding:0 14px 10px}.search-hint{display:none}main{padding:18px 14px 48px}.principles,.ethics-grid{grid-template-columns:1fr}.tier-grid,.two-col,.detail-layout{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column;margin-top:30px}.tier-card{min-height:0}.detail-top{flex-direction:column}.hero{border-radius:20px}.nav-actions .label{display:none}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="nav">
+    <div class="brand">FIELD NOTES <small>Influence · power · responsibility</small></div>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to light theme" title="Toggle theme">☼ <span class="label">Theme</span></button>
+      <button class="icon-btn" id="exportTop" type="button" title="Export saved notes">⇩ <span class="label">Export notes</span></button>
+    </div>
+  </div>
+  <div class="searchbox">
+    <label for="globalSearch" class="hidden">Search the explorer</label>
+    <input id="globalSearch" type="search" placeholder="Search concepts, traditions, ethics… ( / )" autocomplete="off">
+    <span class="search-hint">Enter to search · Esc to clear</span>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="eyebrow">An interactive field guide</div>
+    <h1 id="heroTitle">Persuasion, Statecraft &amp; the Ethics of Conquest</h1>
+    <p>Explore how people govern themselves, how institutions exercise power, how persuasion works, and where influence becomes coercion. This guide brings historical traditions into conversation with modern evidence—without treating every maxim as a proven law.</p>
+    <div class="hero-actions">
+      <button class="btn primary" id="exploreBtn" type="button">Explore the four lenses ↓</button>
+      <button class="btn subtle" id="ethicsBtn" type="button">Start with ethical guardrails</button>
+    </div>
+    <div class="principles">
+      <div class="principle"><b>Context before certainty</b><span>Historical texts are situated sources, not universal playbooks.</span></div>
+      <div class="principle"><b>Evidence before numbers</b><span>Illustrative models are labeled; no invented research scores.</span></div>
+      <div class="principle"><b>Agency before control</b><span>Ethical influence preserves informed choice and the right to refuse.</span></div>
+    </div>
+  </section>
+
+  <section id="explorer" aria-labelledby="explorerTitle">
+    <div class="section-head"><div><h2 id="explorerTitle">Four lenses on influence</h2><p>Choose a lens to inspect its key ideas, practical applications, and limits.</p></div></div>
+    <div class="tabs" role="tablist" aria-label="Influence lenses" id="tabs">
+      <button class="tab" role="tab" aria-selected="true" aria-controls="detail" data-tier="0">01 · Self-mastery</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="detail" data-tier="1">02 · Statecraft</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="detail" data-tier="2">03 · Persuasion &amp; conditioning</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="detail" data-tier="3">04 · Ethics &amp; resilience</button>
+    </div>
+    <div class="tier-grid" id="tierCards">
+      <article class="tier-card"><div class="number">Lens 01</div><h3>Self-mastery</h3><p>Attention, impulse, emotion, and the difference between reaction and deliberate action.</p><div class="card-bottom"><span class="tag">Personal practice</span><button class="btn subtle" data-open-tier="0">Open lens →</button></div></article>
+      <article class="tier-card"><div class="number">Lens 02</div><h3>Classical statecraft</h3><p>Legitimacy, counsel, incentives, institutions, and strategic judgment in historical traditions.</p><div class="card-bottom"><span class="tag">Historical context</span><button class="btn subtle" data-open-tier="1">Open lens →</button></div></article>
+      <article class="tier-card"><div class="number">Lens 03</div><h3>Modern persuasion</h3><p>Social influence, framing, habit formation, and how to recognize manipulative pressure.</p><div class="card-bottom"><span class="tag">Evidence-aware</span><button class="btn subtle" data-open-tier="2">Open lens →</button></div></article>
+      <article class="tier-card"><div class="number">Lens 04</div><h3>Ethics &amp; resilience</h3><p>Consent, accountability, pre-bunking, and safeguards against coercive influence.</p><div class="card-bottom"><span class="tag">Protective tools</span><button class="btn subtle" data-open-tier="3">Open lens →</button></div></article>
+    </div>
+    <section class="panel tier-detail" id="detail" role="tabpanel" aria-live="polite" aria-labelledby="detailTitle">
+      <div class="detail-top"><div><div class="eyebrow" id="detailEyebrow">Lens 01 · Personal practice</div><h2 id="detailTitle">Self-mastery: create a pause</h2><p id="detailIntro">The first arena of influence is often your own attention. A pause does not guarantee wisdom, but it creates room to choose a response.</p></div><span class="tag" id="detailTag">Practice</span></div>
+      <div class="detail-layout"><div><h3 class="subhead">Core ideas</h3><ul class="content-list" id="detailIdeas"></ul><h3 class="subhead" style="margin-top:22px">Try this</h3><p id="detailPractice" class="muted"></p></div><aside><div class="callout"><b>Limit / caution</b><p id="detailCaution" class="small"></p></div><div class="result"><strong>Reflection prompt</strong><p id="detailPrompt" class="small muted"></p><textarea id="reflection" rows="3" placeholder="Write a note to yourself…"></textarea><button class="btn primary" id="saveReflection" type="button" style="margin-top:10px">Save reflection</button></div></aside></div>
+    </section>
+  </section>
+
+  <section id="practice" aria-labelledby="practiceTitle">
+    <div class="section-head"><div><h2 id="practiceTitle">Practice lab</h2><p>Use these tools to rehearse a response. Outputs are prompts for reflection, not psychological diagnoses or validated measurements.</p></div></div>
+    <div class="two-col">
+      <section class="panel practice">
+        <div class="eyebrow">01 · Pause and reframe</div><h3 style="margin:0">From trigger to choice</h3>
+        <label for="situation">What situation are you preparing for?</label>
+        <textarea id="situation" placeholder="Example: A colleague challenges my proposal in a meeting."></textarea>
+        <label for="intensity">How activated do you feel right now?</label>
+        <input id="intensity" type="range" min="1" max="10" value="5">
+        <div class="range-row"><span>Steady</span><span id="intensityValue">5 / 10 · Moderate</span><span>Overwhelmed</span></div>
+        <button class="btn primary" id="reframeBtn" type="button">Build a pause plan</button>
+        <div class="result" id="reframeResult" aria-live="polite"><strong>Your plan will appear here</strong><p class="small muted">Name the cue, slow the response, and choose one constructive next step.</p></div>
+      </section>
+      <section class="panel practice">
+        <div class="eyebrow">02 · Influence check</div><h3 style="margin:0">Is this persuasion fair?</h3>
+        <p class="muted small">Rate the situation against safeguards. This checklist is a conversation aid, not a validated scale.</p>
+        <div id="ethicsChecks">
+          <label><input type="checkbox" value="truth" class="ethics-check"> Claims are truthful and uncertainty is disclosed.</label>
+          <label><input type="checkbox" value="choice" class="ethics-check"> The person can say no without punishment.</label>
+          <label><input type="checkbox" value="interests" class="ethics-check"> Their interests and constraints are considered.</label>
+          <label><input type="checkbox" value="transparency" class="ethics-check"> Relevant motives and incentives are transparent.</label>
+          <label><input type="checkbox" value="privacy" class="ethics-check"> Privacy and boundaries are respected.</label>
+        </div>
+        <div class="result"><div class="score" id="ethicsScore">0 / 5</div><div class="bar"><span id="ethicsBar"></span></div><strong id="ethicsStatus">Start with transparency and choice</strong><p id="ethicsAdvice" class="small muted">Check each safeguard that genuinely applies. An unchecked box is a reason to pause and ask more questions.</p></div>
+      </section>
+    </div>
+  </section>
+
+  <section id="map" aria-labelledby="mapTitle">
+    <div class="section-head"><div><h2 id="mapTitle">A model of ethical influence</h2><p>This diagram is a conceptual checklist—not a measured ranking of traditions, people, or techniques.</p></div></div>
+    <div class="panel">
+      <div class="chart-wrap"><canvas id="modelChart" role="img" aria-label="Conceptual diagram showing evidence, transparency, agency, and accountability as complementary safeguards.">Conceptual diagram: evidence, transparency, agency, and accountability support ethical influence.</canvas></div>
+      <div class="legend"><span><i class="dot"></i>Core safeguards</span><span><i class="dot gold"></i>Review when uncertain</span></div>
+      <p class="small muted">There is no numerical score here. A strong practice needs all four safeguards; a high result on one does not compensate for coercion or deception elsewhere.</p>
+    </div>
+  </section>
+
+  <section id="ethics" aria-labelledby="ethicsTitle">
+    <div class="section-head"><div><h2 id="ethicsTitle">Ethical guardrails</h2><p>Influence is not automatically manipulation. The key questions are about truth, power, consent, and consequences.</p></div></div>
+    <div class="ethics-grid">
+      <article class="ethics-card"><div class="icon">◈</div><h3>Truthfulness</h3><p>Do not fabricate evidence, hide material risks, impersonate trusted sources, or present speculation as established fact.</p></article>
+      <article class="ethics-card"><div class="icon">◇</div><h3>Meaningful choice</h3><p>Make refusal possible. Avoid threats, exploitative dependency, artificial urgency, or pressure that makes consent meaningless.</p></article>
+      <article class="ethics-card"><div class="icon">◎</div><h3>Accountability</h3><p>Invite scrutiny, record important decisions, correct mistakes, and provide a route to challenge unfair outcomes.</p></article>
+    </div>
+    <div class="panel" style="margin-top:16px"><h3 style="margin-top:0">A quick decision test</h3><ol class="content-list"><li><b>Would I be comfortable explaining the method openly?</b> If not, inspect why.</li><li><b>Can the other person check the claim and decline?</b> If not, improve transparency and choice.</li><li><b>Who bears the downside if I am wrong?</b> Share risk fairly and disclose uncertainty.</li><li><b>Would the method remain acceptable if used against me?</b> Apply the same standard to yourself.</li></ol></div>
+  </section>
+
+  <section id="sources" aria-labelledby="sourcesTitle">
+    <div class="section-head"><div><h2 id="sourcesTitle">Reading &amp; evidence notes</h2><p>Starting points for deeper study. Classical texts need historical interpretation; modern findings depend on methods and context.</p></div></div>
+    <div class="panel">
+      <ul class="sources">
+        <li><cite>Aristotle, <i>Rhetoric</i>.</cite> A classical account of persuasion, including character, emotion, and argument. Read as a work of its time, not a modern empirical handbook.</li>
+        <li><cite>Kautilya, <i>Arthashastra</i>.</cite> A major work on governance, administration, diplomacy, and power; dating, authorship, and textual layers are subjects of scholarship.</li>
+        <li><cite>Sun Tzu, <i>The Art of War</i>.</cite> A classic of strategy. Translations differ, and military maxims should not be mistaken for universal rules of interpersonal conduct.</li>
+        <li><cite>Robert B. Cialdini, <i>Influence: The Psychology of Persuasion</i>.</cite> A widely read synthesis of social influence research. Treat popular summaries cautiously and consult the underlying studies for specific claims.</li>
+        <li><cite>National Academies, <i>Communicating Science Effectively</i> (2017).</cite> Discusses evidence, audience, and context in science communication. <a class="source-url" href="https://nap.nationalacademies.org/catalog/23674/communicating-science-effectively-a-research-agenda" target="_blank" rel="noopener noreferrer">Open source ↗</a></li>
+        <li><cite>Lewandowsky et al., “The Debunking Handbook 2020.”</cite> Practical guidance on correcting misinformation and reducing unintended reinforcement. <a class="source-url" href="https://sks.to/db2020" target="_blank" rel="noopener noreferrer">Open source ↗</a></li>
+        <li><cite>Roozenbeek &amp; van der Linden, “Fake news game confers psychological resistance against online misinformation” (2019).</cite> An example of inoculation/prebunking research; effects and generalizability should be evaluated study by study. <a class="source-url" href="https://doi.org/10.1098/rsos.181965" target="_blank" rel="noopener noreferrer">Open source ↗</a></li>
+      </ul>
+      <div class="callout"><b>Evidence standard</b><p class="small">This explorer does not claim that one technique works on everyone, nor does it assign unsupported effectiveness percentages. Historical examples, practical suggestions, and empirical findings are kept distinct.</p></div>
+    </div>
+  </section>
+
+  <section id="notes" aria-labelledby="notesTitle">
+    <div class="section-head"><div><h2 id="notesTitle">Your field notes</h2><p>Notes are kept in this page while it remains open. Export them to save a copy elsewhere.</p></div></div>
+    <div class="panel practice"><label for="notesArea">Notes</label><textarea id="notesArea" rows="6" placeholder="Capture questions, observations, or a personal code for ethical influence…"></textarea><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn primary" id="saveNotes" type="button">Save notes in this session</button><button class="btn" id="exportNotes" type="button">Download notes (.txt)</button><button class="btn subtle" id="clearNotes" type="button">Clear notes</button></div><p class="small muted">Privacy note: this standalone page does not send your notes to a server or save them across reloads.</p></div>
+  </section>
+</main>
+<footer>FIELD NOTES · A learning tool, not a guide to coercion. Use influence to inform, coordinate, and empower—not to bypass another person’s agency.</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(() => {
+'use strict';
+const $ = (selector, root=document) => root.querySelector(selector);
+const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
+const toast = $('#toast');
+let toastTimer;
+function notify(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2400);}
+const tiers = [
+ {eyebrow:'Lens 01 · Personal practice',tag:'Practice',title:'Self-mastery: create a pause',intro:'The first arena of influence is often your own attention. A pause does not guarantee wisdom, but it creates room to choose a response.',ideas:['Notice the cue: name the event, sensation, or thought without treating it as a command.','Separate observation from interpretation: what happened, and what story am I adding?','Choose a response that fits your values and the likely consequences, not just the strongest immediate feeling.','Use routines and supportive environments; willpower alone is an unreliable plan.'],practice:'Try a short sequence: stop, take one comfortable slow breath, name the feeling, identify what matters, then choose one small next action. If you are overwhelmed, step away or seek support rather than forcing a decision.',caution:'Self-regulation is not the same as suppressing emotion. Emotions can contain useful information, and stress may reflect unsafe conditions rather than a personal failure.',prompt:'What is within my control here—and what would a response I respect look like?'},
+ {eyebrow:'Lens 02 · Institutions & history',tag:'Historical context',title:'Statecraft: power needs judgment',intro:'Historical works on governance consider incentives, alliances, information, legitimacy, and the limits of rulers. Their advice reflects specific political worlds and contested assumptions.',ideas:['Institutions shape behavior: rules, incentives, and accountability can matter more than individual intent.','Good counsel needs room for dissent; leaders who punish unwelcome information make themselves easier to mislead.','Legitimacy is not identical to force. Durable cooperation often depends on perceived fairness and credible commitments.','Compare texts in context: genre, audience, historical setting, translation, and whose interests are represented.'],practice:'For a decision, map affected groups, likely incentives, who has information, who bears risk, and how the decision can be challenged or reversed.',caution:'Classical statecraft texts may endorse hierarchy, deception, or violence. Studying a strategy historically is not an endorsement of using it against people today.',prompt:'Who gains, who bears the cost, and what checks prevent abuse of power?'},
+ {eyebrow:'Lens 03 · Social influence',tag:'Evidence-aware',title:'Persuasion: explain, don’t bypass',intro:'Persuasion can help people understand options and coordinate action. It becomes manipulative when it relies on deception, hidden pressure, or exploiting vulnerability to undermine informed choice.',ideas:['Framing affects what people notice; show relevant context and meaningful alternatives rather than hiding inconvenient facts.','Social proof and authority cues can inform judgment, but popularity and status are not substitutes for evidence.','Habits are shaped by cues, friction, repetition, and environment; sustainable change is easier when the person endorses the goal.','Treat claims about “dark psychology” and universal influence formulas skeptically. Effects vary with context, person, and method.'],practice:'Make a persuasive case by stating the claim, giving checkable reasons, acknowledging uncertainty, describing trade-offs, and inviting questions or refusal.',caution:'Do not use this knowledge to target a person’s trauma, dependency, cognitive impairment, or private information. A successful influence attempt is not automatically an ethical one.',prompt:'Would the person still consider this a fair choice if they knew how I presented it?'},
+ {eyebrow:'Lens 04 · Protection & ethics',tag:'Protective tools',title:'Resilience: recognize pressure early',intro:'Prebunking and media literacy aim to prepare people to recognize misleading techniques before encountering them. Ethical safeguards protect agency both individually and institutionally.',ideas:['Prebunking explains a misleading technique in advance; it should teach recognition, not simply tell people what to believe.','Check source, evidence, date, context, and independent corroboration before sharing a high-stakes claim.','A correction should lead with the accurate account, explain the error briefly, and avoid needlessly repeating a falsehood.','Create routes for appeal, consent, privacy, and independent review wherever power is unequal.'],practice:'Before sharing a claim, pause and ask: What is the original source? What evidence would change my mind? Can I find independent confirmation?',caution:'No checklist makes a person immune to misinformation. Prebunking effects depend on the content, audience, and setting; humility and ongoing correction remain important.',prompt:'What would help me notice a misleading claim—and what would make it easier to correct a mistake?'}
+];
+function openTier(index, focusTab=true){
+ index=Math.max(0,Math.min(tiers.length-1,Number(index)||0));
+ const t=tiers[index];
+ $$('.tab').forEach((el,i)=>{el.setAttribute('aria-selected',String(i===index));el.tabIndex=i===index?0:-1;});
+ $('#detailEyebrow').textContent=t.eyebrow;$('#detailTag').textContent=t.tag;$('#detailTitle').textContent=t.title;$('#detailIntro').textContent=t.intro;
+ const list=$('#detailIdeas');list.replaceChildren();t.ideas.forEach(item=>{const li=document.createElement('li');li.textContent=item;list.append(li);});
+ $('#detailPractice').textContent=t.practice;$('#detailCaution').textContent=t.caution;$('#detailPrompt').textContent=t.prompt;
+ $('#detail').dataset.tier=String(index);
+ if(focusTab) $('#detail').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+}
+$$('.tab').forEach((tab,i)=>tab.addEventListener('click',()=>openTier(i,false)));
+$$('[data-open-tier]').forEach(btn=>btn.addEventListener('click',()=>openTier(btn.dataset.openTier)));
+$('#exploreBtn').addEventListener('click',()=>$('#explorer').scrollIntoView({behavior:'smooth'}));
+$('#ethicsBtn').addEventListener('click',()=>$('#ethics').scrollIntoView({behavior:'smooth'}));
+$('#tabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const active=$$('.tab').findIndex(x=>x.getAttribute('aria-selected')==='true');let next=active;if(e.key==='ArrowRight')next=(active+1)%4;if(e.key==='ArrowLeft')next=(active+3)%4;if(e.key==='Home')next=0;if(e.key==='End')next=3;openTier(next,false);$$('.tab')[next].focus();});
+const root=document.documentElement;
+$('#themeToggle').addEventListener('click',()=>{const next=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=next;$('#themeToggle').setAttribute('aria-label',`Switch to ${next==='dark'?'light':'dark'} theme`);drawModel();});
+$('#intensity').addEventListener('input',updateIntensity);
+function updateIntensity(){const n=Number($('#intensity').value);const label=n<=3?'Low':n<=6?'Moderate':n<=8?'High':'Very high';$('#intensityValue').textContent=`${n} / 10 · ${label}`;}
+$('#reframeBtn').addEventListener('click',()=>{
+ const situation=$('#situation').value.trim(), n=Number($('#intensity').value);
+ const box=$('#reframeResult');box.replaceChildren();
+ const title=document.createElement('strong');title.textContent=n>=8?'First, reduce the pressure':'A possible pause plan';box.append(title);
+ const steps=n>=8?['If possible, pause the conversation and move to a calmer setting.','Take a few comfortable breaths or ground yourself by noticing your surroundings.','Delay irreversible decisions until you feel able to think clearly.','If you feel unsafe or unable to cope, reach out to a trusted person or appropriate support.']:['Name the observable event without judging yourself or the other person.','Ask: what do I know, what am I assuming, and what information is missing?','Choose one next step that is respectful, specific, and reversible.'];
+ if(situation){const p=document.createElement('p');p.className='small muted';p.textContent='Situation noted: '+situation;box.append(p);}
+ const ol=document.createElement('ol');ol.className='content-list';steps.forEach(s=>{const li=document.createElement('li');li.textContent=s;ol.append(li);});box.append(ol);
+ const note=document.createElement('p');note.className='small muted';note.textContent='This is a general reflection prompt, not mental-health advice. Adapt it to your circumstances.';box.append(note);
+});
+$$('.ethics-check').forEach(el=>el.addEventListener('change',updateEthics));
+function updateEthics(){const checks=$$('.ethics-check');const n=checks.filter(x=>x.checked).length;$('#ethicsScore').textContent=`${n} / ${checks.length}`;$('#ethicsBar').style.width=`${n/checks.length*100}%`;let status,advice;if(n===5){status='All five safeguards checked';advice='Good starting point. Verify that the safeguards hold in practice, especially for people with less power.';}else if(n>=3){status='Some safeguards need attention';advice='Review the unchecked items before proceeding. A missing safeguard may matter more than the total count.';}else{status='Pause and review the approach';advice='Start with truthfulness and meaningful choice. If the person cannot understand the proposal or freely decline, redesign it.';}$('#ethicsStatus').textContent=status;$('#ethicsAdvice').textContent=advice;}
+$('#saveReflection').addEventListener('click',()=>{const value=$('#reflection').value.trim();if(!value){notify('Write a reflection before saving it.');return;}$('#notesArea').value+=($('#notesArea').value.trim()?'\n\n':'')+'Reflection — '+$('#detailTitle').textContent+'\n'+value;notify('Reflection added to field notes.');$('#notes').scrollIntoView({behavior:'smooth'});});
+$('#saveNotes').addEventListener('click',()=>notify('Notes are available in this page until it is closed or reloaded.'));
+$('#clearNotes').addEventListener('click',()=>{if(!$('#notesArea').value.trim()){notify('There are no notes to clear.');return;}if(confirm('Clear all field notes from this page?')){$('#notesArea').value='';notify('Field notes cleared.');}});
+function exportText(){const text=$('#notesArea').value.trim();if(!text){notify('Add some notes before exporting.');return;}const blob=new Blob([`Field Notes — Persuasion, Statecraft & Ethics\nExported: ${new Date().toLocaleString()}\n\n${text}\n`],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='persuasion-statecraft-field-notes.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);notify('Notes export prepared.');}
+$('#exportNotes').addEventListener('click',exportText);$('#exportTop').addEventListener('click',()=>{if($('#notesArea').value.trim())exportText();else{$('#notes').scrollIntoView({behavior:'smooth'});notify('Add notes in Field Notes, then export them.');}});
+const searchData=[
+ ...tiers.map((t,i)=>({title:t.title,text:t.intro+' '+t.ideas.join(' ')+' '+t.practice+' '+t.caution,action:()=>openTier(i)})),
+ {title:'Ethical guardrails',text:'truthfulness consent meaningful choice accountability transparency privacy',action:()=>$('#ethics').scrollIntoView({behavior:'smooth'})},
+ {title:'Reading and evidence notes',text:'Aristotle Rhetoric Kautilya Arthashastra Sun Tzu Art of War Cialdini influence prebunking misinformation National Academies',action:()=>$('#sources').scrollIntoView({behavior:'smooth'})},
+ {title:'Practice lab',text:'pause reframe trigger emotional intensity ethical influence checklist fairness',action:()=>$('#practice').scrollIntoView({behavior:'smooth'})}
+];
+function runSearch(){const q=$('#globalSearch').value.trim().toLowerCase();let old=$('#searchResults');if(old)old.remove();if(!q)return;const section=document.createElement('section');section.id='searchResults';section.className='search-results';section.setAttribute('aria-label','Search results');const matches=searchData.filter(x=>(x.title+' '+x.text).toLowerCase().includes(q));if(!matches.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='No matches. Try “ethics”, “statecraft”, “prebunking”, or “self-mastery”.';section.append(empty);}else{matches.forEach(item=>{const card=document.createElement('article');card.className='search-result';const h=document.createElement('h3');h.textContent=item.title;const p=document.createElement('p');p.textContent=item.text.slice(0,230)+(item.text.length>230?'…':'');const b=document.createElement('button');b.className='btn subtle';b.textContent='Open result →';b.addEventListener('click',()=>{item.action();section.remove();});card.append(h,p,b);section.append(card);});}$('#explorer').prepend(section);section.scrollIntoView({behavior:'smooth',block:'start'});}
+$('#globalSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();runSearch();}if(e.key==='Escape'){e.currentTarget.value='';const r=$('#searchResults');if(r)r.remove();}});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)&&!e.ctrlKey&&!e.metaKey){e.preventDefault();$('#globalSearch').focus();}});
+function drawModel(){
+ const canvas=$('#modelChart');if(!canvas)return;const rect=canvas.getBoundingClientRect();if(!rect.width||!rect.height)return;const dpr=Math.max(1,window.devicePixelRatio||1);canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.height*dpr);const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);const w=rect.width,h=rect.height;const style=getComputedStyle(root),text=style.getPropertyValue('--text').trim(),muted=style.getPropertyValue('--muted').trim(),line=style.getPropertyValue('--line').trim(),accent=style.getPropertyValue('--accent').trim(),gold=style.getPropertyValue('--accent2').trim();
+ ctx.clearRect(0,0,w,h);ctx.strokeStyle=line;ctx.lineWidth=1;ctx.setLineDash([4,5]);ctx.beginPath();ctx.moveTo(w*.5,24);ctx.lineTo(w*.5,h-24);ctx.moveTo(20,h*.5);ctx.lineTo(w-20,h*.5);ctx.stroke();ctx.setLineDash([]);
+ const nodes=[{x:w*.25,y:h*.25,title:'Evidence',sub:'Checkable claims',c:accent},{x:w*.75,y:h*.25,title:'Transparency',sub:'Disclose motives',c:gold},{x:w*.25,y:h*.72,title:'Agency',sub:'Meaningful choice',c:gold},{x:w*.75,y:h*.72,title:'Accountability',sub:'Review & remedy',c:accent}];
+ nodes.forEach(n=>{const rw=Math.min(220,w*.39),rh=70;ctx.fillStyle=style.getPropertyValue('--surface2').trim();ctx.strokeStyle=n.c;ctx.lineWidth=1.5;roundRect(ctx,n.x-rw/2,n.y-rh/2,rw,rh,13);ctx.fill();ctx.stroke();ctx.textAlign='center';ctx.fillStyle=text;ctx.font='700 15px system-ui';ctx.fillText(n.title,n.x,n.y-4);ctx.fillStyle=muted;ctx.font='12px system-ui';ctx.fillText(n.sub,n.x,n.y+17);});
+ ctx.fillStyle=muted;ctx.font='12px system-ui';ctx.textAlign='center';ctx.fillText('Four complementary safeguards',w/2,h-2);
+}
+function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+window.addEventListener('resize',drawModel);if('ResizeObserver'in window)new ResizeObserver(drawModel).observe($('#modelChart'));else window.addEventListener('resize',drawModel);
+openTier(0,false);updateIntensity();updateEthics();drawModel();
+})();
+</script>
+</body>
+</html>
